@@ -2,7 +2,7 @@
 
 buildscript {
     ext.kotlin_version = '1.8.22'
-    ext.compose_version = "1.5.4"
+    ext.compose_version = "1.4.3"
 
     repositories {
         google()
@@ -31,7 +31,9 @@ task clean(type: Delete) {
 tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).all {
     kotlinOptions {
         freeCompilerArgs += [
-                '-Xuse-ir'
+                '-Xuse-ir',
+                '-P',
+                'plugin:androidx.compose.compiler.plugins.kotlin:suppressKotlinVersionCompatibilityCheck=true'
         ]
     }
 }
