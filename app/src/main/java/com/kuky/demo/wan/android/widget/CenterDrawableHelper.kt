@@ -46,50 +46,48 @@ object CenterDrawableHelper {
         }
     }
 
-    fun preDraw(view: TextView, canvas: Canvas?) {
-        canvas?.let {
-            val drawables = view.compoundDrawables
+    fun preDraw(view: TextView, canvas: Canvas) {
+        val drawables = view.compoundDrawables
 
-            when {
-                drawables[DRAWABLE_START] != null -> {
-                    view.gravity = Gravity.CENTER_VERTICAL or Gravity.START
-                    onCenterDraw(
-                        view,
-                        it,
-                        drawables[DRAWABLE_START],
-                        Gravity.START
-                    )
-                }
+        when {
+            drawables[DRAWABLE_START] != null -> {
+                view.gravity = Gravity.CENTER_VERTICAL or Gravity.START
+                onCenterDraw(
+                    view,
+                    canvas,
+                    drawables[DRAWABLE_START],
+                    Gravity.START
+                )
+            }
 
-                drawables[DRAWABLE_TOP] != null -> {
-                    view.gravity = Gravity.CENTER_HORIZONTAL or Gravity.TOP
-                    onCenterDraw(
-                        view,
-                        it,
-                        drawables[DRAWABLE_TOP],
-                        Gravity.TOP
-                    )
-                }
+            drawables[DRAWABLE_TOP] != null -> {
+                view.gravity = Gravity.CENTER_HORIZONTAL or Gravity.TOP
+                onCenterDraw(
+                    view,
+                    canvas,
+                    drawables[DRAWABLE_TOP],
+                    Gravity.TOP
+                )
+            }
 
-                drawables[DRAWABLE_END] != null -> {
-                    view.gravity = Gravity.CENTER_VERTICAL or Gravity.END
-                    onCenterDraw(
-                        view,
-                        it,
-                        drawables[DRAWABLE_END],
-                        Gravity.END
-                    )
-                }
+            drawables[DRAWABLE_END] != null -> {
+                view.gravity = Gravity.CENTER_VERTICAL or Gravity.END
+                onCenterDraw(
+                    view,
+                    canvas,
+                    drawables[DRAWABLE_END],
+                    Gravity.END
+                )
+            }
 
-                drawables[DRAWABLE_BOTTOM] != null -> {
-                    view.gravity = Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM
-                    onCenterDraw(
-                        view,
-                        it,
-                        drawables[DRAWABLE_BOTTOM],
-                        Gravity.BOTTOM
-                    )
-                }
+            drawables[DRAWABLE_BOTTOM] != null -> {
+                view.gravity = Gravity.CENTER_HORIZONTAL or Gravity.BOTTOM
+                onCenterDraw(
+                    view,
+                    canvas,
+                    drawables[DRAWABLE_BOTTOM],
+                    Gravity.BOTTOM
+                )
             }
         }
     }

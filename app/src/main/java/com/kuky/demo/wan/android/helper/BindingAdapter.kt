@@ -4,6 +4,7 @@ import android.content.Context
 import android.graphics.drawable.Drawable
 import android.text.method.MovementMethod
 import android.view.View
+import android.view.ViewGroup
 import android.webkit.WebView
 import android.widget.EditText
 import android.widget.ImageView
@@ -26,9 +27,8 @@ import com.kuky.demo.wan.android.widget.ErrorReload
 import com.kuky.demo.wan.android.widget.RequestStatusCode
 import com.kuky.demo.wan.android.widget.RequestStatusView
 import com.youth.banner.Banner
-import com.youth.banner.BannerConfig
+import com.youth.banner.adapter.BannerAdapter
 import com.youth.banner.listener.OnBannerListener
-import com.youth.banner.loader.ImageLoader
 
 /**
  * @author kuky.
@@ -78,25 +78,33 @@ fun bindCircleImage(imageView: ImageView, imgRes: Drawable) {
  * @param listener 点击事件
  */
 @BindingAdapter(value = ["bind:banners", "bind:bannerClick"], requireAll = false)
-fun loadBannerImg(banner: Banner, banners: List<BannerData>?, listener: OnBannerListener) {
+fun loadBannerImg(banner: Banner<BannerData, BannerAdapter<BannerData, BannerViewHolder>>, banners: List<BannerData>?, listener: OnBannerListener<BannerData>?) {
     if (banners.isNullOrEmpty()) return
 
-    val images = arrayListOf<String>()
-    banners.forEach { images.add(it.imagePath) }
+    val adapter = object : BannerAdapter<BannerData, BannerViewHolder>(banners) {
+        override fun onCreateHolder(parent: ViewGroup, viewType: Int): BannerViewHolder {
+            val imageView = ImageView(parent.context)
+            imageView.layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+            imageView.scaleType = ImageView.ScaleType.CENTER_CROP
+            return BannerViewHolder(imageView)
+        }
 
-    banner.setImages(images)
-        .setImageLoader(GlideLoader())
-        .setBannerStyle(BannerConfig.RIGHT)
-        .setDelayTime(5000).start()
-
-    banner.setOnBannerListener(listener)
-}
-
-class GlideLoader : ImageLoader() {
-    override fun displayImage(context: Context, path: Any, imageView: ImageView) {
-        Glide.with(context).load(path).apply(RequestOptions.centerCropTransform().placeholder(R.drawable.image_place_holder)).into(imageView)
+        override fun onBindView(holder: BannerViewHolder, data: BannerData, position: Int, size: Int) {
+            Glide.with(holder.itemView.context)
+                .load(data.imagePath)
+                .placeholder(R.drawable.image_place_holder)
+                .into(holder.itemView as ImageView)
+        }
     }
+    
+    banner.setAdapter(adapter)
+    listener?.let { banner.setOnBannerListener(it) }
 }
+
+class BannerViewHolder(view: View) : RecyclerView.ViewHolder(view)
 
 @BindingAdapter("bind:gesture")
 fun bindViewGesture(view: View, doubleClickListener: DoubleClickListener) {

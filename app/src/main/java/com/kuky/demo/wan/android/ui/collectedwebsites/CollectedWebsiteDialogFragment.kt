@@ -1,20 +1,33 @@
 package com.kuky.demo.wan.android.ui.collectedwebsites
 
 import android.os.Bundle
+import com.kuky.demo.wan.android.extension.*
 import android.view.View
+import com.kuky.demo.wan.android.extension.*
 import androidx.core.os.bundleOf
+import com.kuky.demo.wan.android.extension.*
 import androidx.lifecycle.lifecycleScope
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.R
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.base.BaseDialogFragment
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.extension.handleResult
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.databinding.DialogCollectedWebsiteBinding
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.ui.app.AppViewModel
+import com.kuky.demo.wan.android.extension.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import com.kuky.demo.wan.android.extension.*
 import kotlinx.coroutines.flow.*
+import com.kuky.demo.wan.android.extension.*
 import kotlinx.coroutines.launch
-import org.jetbrains.anko.toast
+import com.kuky.demo.wan.android.extension.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import com.kuky.demo.wan.android.extension.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import com.kuky.demo.wan.android.extension.*
 
 /**
  * @author kuky.

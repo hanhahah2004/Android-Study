@@ -29,10 +29,10 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
-import org.jetbrains.anko.alert
-import org.jetbrains.anko.noButton
-import org.jetbrains.anko.toast
-import org.jetbrains.anko.yesButton
+import com.kuky.demo.wan.android.extension.*
+import com.kuky.demo.wan.android.extension.*
+import com.kuky.demo.wan.android.extension.*
+import com.kuky.demo.wan.android.extension.*
 import org.koin.android.ext.android.inject
 import org.koin.android.scope.AndroidScopeComponent
 import org.koin.androidx.scope.fragmentScope

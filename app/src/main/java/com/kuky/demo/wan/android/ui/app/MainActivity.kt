@@ -12,11 +12,9 @@ import com.kuky.demo.wan.android.base.BaseActivity
 import com.kuky.demo.wan.android.base.UiState
 import com.kuky.demo.wan.android.data.PreferencesHelper
 import com.kuky.demo.wan.android.databinding.ActivityMainBinding
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.ui.main.MainFragment
 import com.kuky.demo.wan.android.utils.getAppVersionName
-import kotlinx.coroutines.flow.collect
-import org.jetbrains.anko.alert
-import org.jetbrains.anko.yesButton
 import org.koin.android.ext.android.inject
 import org.koin.android.scope.AndroidScopeComponent
 import org.koin.androidx.scope.activityScope
@@ -69,7 +67,7 @@ class MainActivity : BaseActivity<ActivityMainBinding>(), AndroidScopeComponent 
                     getAppVersionName()
                 ), resources.getString(R.string.operate_title)
             ) {
-                isCancelable = false
+                //isCancelable = false
                 yesButton { PreferencesHelper.saveFirstState(this@MainActivity, false) }
             }.show()
         }

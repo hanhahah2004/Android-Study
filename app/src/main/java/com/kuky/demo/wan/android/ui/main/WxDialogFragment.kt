@@ -14,11 +14,9 @@ import com.kuky.demo.wan.android.R
 import com.kuky.demo.wan.android.base.BaseDialogFragment
 import com.kuky.demo.wan.android.base.requestPermissions
 import com.kuky.demo.wan.android.databinding.DialogWxBinding
-import com.kuky.demo.wan.android.extension.delayLaunch
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.utils.ImageSaveUtils
 import com.kuky.demo.wan.android.utils.starApp
-import org.jetbrains.anko.alert
-import org.jetbrains.anko.toast
 import java.io.File
 
 /**

@@ -1,26 +1,43 @@
 package com.kuky.demo.wan.android.ui.websitedetail
 
 import android.animation.ObjectAnimator
+import com.kuky.demo.wan.android.extension.*
 import android.annotation.SuppressLint
+import com.kuky.demo.wan.android.extension.*
 import android.content.ClipData
+import com.kuky.demo.wan.android.extension.*
 import android.content.ClipboardManager
+import com.kuky.demo.wan.android.extension.*
 import android.content.Context
+import com.kuky.demo.wan.android.extension.*
 import android.content.Intent
+import com.kuky.demo.wan.android.extension.*
 import android.net.Uri
+import com.kuky.demo.wan.android.extension.*
 import android.os.Bundle
+import com.kuky.demo.wan.android.extension.*
 import android.util.Property
+import com.kuky.demo.wan.android.extension.*
 import android.view.View
+import com.kuky.demo.wan.android.extension.*
 import android.webkit.*
+import com.kuky.demo.wan.android.extension.*
 import androidx.annotation.IdRes
+import com.kuky.demo.wan.android.extension.*
 import androidx.core.os.bundleOf
+import com.kuky.demo.wan.android.extension.*
 import androidx.core.view.isVisible
+import com.kuky.demo.wan.android.extension.*
 import androidx.navigation.NavController
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.R
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.base.BaseFragment
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.base.DoubleClickListener
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.databinding.FragmentWesiteDetailBinding
-import org.jetbrains.anko.selector
-import org.jetbrains.anko.toast
+import com.kuky.demo.wan.android.extension.*
 
 /**
  * @author kuky.
@@ -65,7 +82,7 @@ class WebsiteDetailFragment : BaseFragment<FragmentWesiteDetailBinding>() {
                 setSupportZoom(true)
                 builtInZoomControls = true
                 displayZoomControls = false
-                setAppCacheEnabled(true)
+                // setAppCacheEnabled 在 API 33 中已被移除，不再需要
                 domStorageEnabled = true
                 cacheMode = WebSettings.LOAD_NO_CACHE
             }

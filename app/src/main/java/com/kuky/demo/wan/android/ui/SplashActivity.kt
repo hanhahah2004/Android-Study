@@ -8,8 +8,8 @@ import com.kuky.demo.wan.android.R
 import com.kuky.demo.wan.android.base.BaseActivity
 import com.kuky.demo.wan.android.databinding.ActivitySplashBinding
 import com.kuky.demo.wan.android.extension.delayLaunch
+import com.kuky.demo.wan.android.extension.startActivity
 import com.kuky.demo.wan.android.ui.app.MainActivity
-import org.jetbrains.anko.startActivity
 
 class SplashActivity : BaseActivity<ActivitySplashBinding>() {
 

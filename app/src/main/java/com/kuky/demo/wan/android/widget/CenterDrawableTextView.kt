@@ -14,7 +14,7 @@ open class CenterDrawableTextView @JvmOverloads constructor(
     context: Context, attrs: AttributeSet? = null, defStyleAttr: Int = 0
 ) : AppCompatTextView(context, attrs, defStyleAttr) {
 
-    override fun onDraw(canvas: Canvas?) {
+    override fun onDraw(canvas: Canvas) {
         CenterDrawableHelper.preDraw(this, canvas)
         super.onDraw(canvas)
     }

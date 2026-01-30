@@ -1,42 +1,71 @@
 package com.kuky.demo.wan.android.ui.usersharelist
 
 import android.os.Bundle
+import com.kuky.demo.wan.android.extension.*
 import android.view.View
+import com.kuky.demo.wan.android.extension.*
 import androidx.navigation.fragment.findNavController
+import com.kuky.demo.wan.android.extension.*
 import androidx.paging.LoadState
+import com.kuky.demo.wan.android.extension.*
 import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.R
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.base.BaseFragment
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.base.DoubleClickListener
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.base.scrollToTop
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.databinding.FragmentUserShareListBinding
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.entity.UserArticleDetail
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.listener.OnDialogFragmentDismissListener
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.listener.OnItemClickListener
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.listener.OnItemLongClickListener
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.ui.app.AppViewModel
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.ui.app.PagingLoadStateAdapter
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.ui.usershared.UserSharedPagingAdapter
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.ui.websitedetail.WebsiteDetailFragment
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.widget.ErrorReload
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.widget.RequestStatusCode
+import com.kuky.demo.wan.android.extension.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import com.kuky.demo.wan.android.extension.*
 import kotlinx.coroutines.Job
+import com.kuky.demo.wan.android.extension.*
 import kotlinx.coroutines.flow.catch
+import com.kuky.demo.wan.android.extension.*
 import kotlinx.coroutines.flow.collectLatest
+import com.kuky.demo.wan.android.extension.*
 import kotlinx.coroutines.flow.onCompletion
+import com.kuky.demo.wan.android.extension.*
 import kotlinx.coroutines.flow.onStart
+import com.kuky.demo.wan.android.extension.*
 import kotlinx.coroutines.launch
-import org.jetbrains.anko.alert
-import org.jetbrains.anko.noButton
-import org.jetbrains.anko.toast
-import org.jetbrains.anko.yesButton
+import com.kuky.demo.wan.android.extension.*
 import org.koin.android.ext.android.inject
+import com.kuky.demo.wan.android.extension.*
 import org.koin.android.scope.AndroidScopeComponent
+import com.kuky.demo.wan.android.extension.*
 import org.koin.androidx.scope.fragmentScope
+import com.kuky.demo.wan.android.extension.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import com.kuky.demo.wan.android.extension.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import com.kuky.demo.wan.android.extension.*
 import org.koin.core.scope.Scope
+import com.kuky.demo.wan.android.extension.*
 
 /**
  * @author kuky.
@@ -96,7 +125,7 @@ class UserShareListFragment : BaseFragment<FragmentUserShareListBinding>(), Andr
             itemLongClick = OnItemLongClickListener { position, _ ->
                 mAdapter.getItemData(position)?.let {
                     requireContext().alert("是否删除该分享") {
-                        yesButton { _ -> removeShare(it) }
+                        yesButton { removeShare(it) }
                         noButton { }
                     }.show()
                 }

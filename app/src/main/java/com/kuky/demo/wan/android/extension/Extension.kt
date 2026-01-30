@@ -11,7 +11,6 @@ import com.kuky.demo.wan.android.WanApplication
 import com.kuky.demo.wan.android.base.BaseResultData
 import com.kuky.demo.wan.android.base.UiState
 import com.kuky.demo.wan.android.widget.RequestStatusCode
-import org.jetbrains.anko.toast
 
 /**
  * @author kuky.

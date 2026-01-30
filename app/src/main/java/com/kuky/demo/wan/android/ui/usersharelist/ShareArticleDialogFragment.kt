@@ -1,20 +1,33 @@
 package com.kuky.demo.wan.android.ui.usersharelist
 
 import android.os.Bundle
+import com.kuky.demo.wan.android.extension.*
 import android.view.View
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.R
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.base.BaseDialogFragment
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.databinding.DialogShareArticleBinding
+import com.kuky.demo.wan.android.extension.*
 import com.kuky.demo.wan.android.ui.app.AppViewModel
+import com.kuky.demo.wan.android.extension.*
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import com.kuky.demo.wan.android.extension.*
 import kotlinx.coroutines.flow.catch
+import com.kuky.demo.wan.android.extension.*
 import kotlinx.coroutines.flow.collectLatest
+import com.kuky.demo.wan.android.extension.*
 import kotlinx.coroutines.flow.onCompletion
+import com.kuky.demo.wan.android.extension.*
 import kotlinx.coroutines.flow.onStart
+import com.kuky.demo.wan.android.extension.*
 import kotlinx.coroutines.launch
-import org.jetbrains.anko.toast
+import com.kuky.demo.wan.android.extension.*
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
+import com.kuky.demo.wan.android.extension.*
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import com.kuky.demo.wan.android.extension.*
 
 /**
  * @author kuky.

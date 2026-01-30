@@ -15,11 +15,16 @@ import androidx.navigation.fragment.findNavController
 import com.kuky.demo.wan.android.R
 import com.kuky.demo.wan.android.base.BaseFragment
 import com.kuky.demo.wan.android.base.BaseFragmentPagerAdapter
-import com.kuky.demo.wan.android.extension.handleResult
 import com.kuky.demo.wan.android.base.onChange
 import com.kuky.demo.wan.android.data.PreferencesHelper
 import com.kuky.demo.wan.android.databinding.FragmentMainBinding
 import com.kuky.demo.wan.android.databinding.UserProfileHeaderBinding
+import com.kuky.demo.wan.android.entity.BannerData
+import com.kuky.demo.wan.android.extension.alert
+import com.kuky.demo.wan.android.extension.handleResult
+import com.kuky.demo.wan.android.extension.noButton
+import com.kuky.demo.wan.android.extension.toast
+import com.kuky.demo.wan.android.extension.yesButton
 import com.kuky.demo.wan.android.ui.app.AppViewModel
 import com.kuky.demo.wan.android.ui.friend.FriendFragment
 import com.kuky.demo.wan.android.ui.home.HomeArticleFragment
@@ -39,16 +44,12 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.onCompletion
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
-import org.jetbrains.anko.alert
-import org.jetbrains.anko.noButton
-import org.jetbrains.anko.toast
-import org.jetbrains.anko.yesButton
 import org.koin.android.ext.android.inject
 import org.koin.android.scope.AndroidScopeComponent
 import org.koin.androidx.scope.fragmentScope
 import org.koin.androidx.viewmodel.ext.android.sharedViewModel
 import org.koin.core.scope.Scope
-import java.util.*
+import java.util.Locale
 
 /**
  * @author kuky.
@@ -109,7 +110,7 @@ class MainFragment : BaseFragment<FragmentMainBinding>(), AndroidScopeComponent 
         mBinding.run {
             holder = this@MainFragment
             viewModel = mViewModel
-            listener = OnBannerListener { position ->
+            listener = OnBannerListener<BannerData> { _, position ->
                 mViewModel.banners.value?.let {
                     WebsiteDetailFragment.viewDetail(
                         findNavController(),

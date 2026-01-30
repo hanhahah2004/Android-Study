@@ -24,6 +24,7 @@
             android:configChanges="screenSize|orientation|keyboardHidden|uiMode"
             android:screenOrientation="portrait"
             android:theme="@style/SplashTheme"
+            android:exported="true"
             tools:ignore="LockedOrientationActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -36,6 +37,7 @@
             android:name=".ui.app.MainActivity"
             android:configChanges="screenSize|orientation|keyboardHidden|uiMode"
             android:screenOrientation="portrait"
+            android:exported="false"
             tools:ignore="LockedOrientationActivity" />
     </application>
 </manifest>
